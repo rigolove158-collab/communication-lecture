@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마음을 여는 의사소통 - 최영임 박사 강의 교안</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0f172a;
+      --bg-secondary: #1e293b;
+      --bg-card: rgba(30, 41, 59, 0.88);
+      --bg-card-subtle: rgba(15, 23, 42, 0.55);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --accent-text: #0f172a;
+      --border-color: rgba(248, 250, 252, 0.14);
+      --shadow-glow: 0 20px 50px -15px rgba(0, 0, 0, 0.55);
+      --font-scale: 1;
+    }
+
+    /* 5 Color Tone Presets */
+    [data-theme="navy"] {
+      --bg-primary: #0b132b;
+      --bg-secondary: #1c2541;
+      --bg-card: rgba(28, 37, 65, 0.9);
+      --bg-card-subtle: rgba(11, 19, 43, 0.6);
+      --text-primary: #f8fafc;
+      --text-secondary: #dbeafe;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.18);
+      --accent-text: #0b132b;
+      --border-color: rgba(245, 158, 11, 0.25);
+    }
+
+    [data-theme="terracotta"] {
+      --bg-primary: #f6efe6;
+      --bg-secondary: #ebe0d0;
+      --bg-card: rgba(255, 252, 247, 0.94);
+      --bg-card-subtle: rgba(235, 224, 208, 0.65);
+      --text-primary: #2c1e16;
+      --text-secondary: #4a3528;
+      --text-muted: #7c6252;
+      --accent: #c85a32;
+      --accent-soft: rgba(200, 90, 50, 0.14);
+      --accent-text: #ffffff;
+      --border-color: rgba(139, 90, 60, 0.22);
+    }
+
+    [data-theme="forest"] {
+      --bg-primary: #10241d;
+      --bg-secondary: #19362b;
+      --bg-card: rgba(25, 54, 43, 0.9);
+      --bg-card-subtle: rgba(16, 36, 29, 0.65);
+      --text-primary: #ecfdf5;
+      --text-secondary: #d1fae5;
+      --text-muted: #86efac;
+      --accent: #34d399;
+      --accent-soft: rgba(52, 211, 153, 0.16);
+      --accent-text: #064e3b;
+      --border-color: rgba(52, 211, 153, 0.24);
+    }
+
+    [data-theme="light"] {
+      --bg-primary: #f1f5f9;
+      --bg-secondary: #e2e8f0;
+      --bg-card: rgba(255, 255, 255, 0.96);
+      --bg-card-subtle: rgba(241, 245, 249, 0.85);
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.12);
+      --accent-text: #ffffff;
+      --border-color: rgba(15, 23, 42, 0.12);
+    }
+
+    [data-theme="royal"] {
+      --bg-primary: #1b1132;
+      --bg-secondary: #2a1b4d;
+      --bg-card: rgba(42, 27, 77, 0.9);
+      --bg-card-subtle: rgba(27, 17, 50, 0.65);
+      --text-primary: #faf5ff;
+      --text-secondary: #e9d5ff;
+      --text-muted: #c084fc;
+      --accent: #f472b6;
+      --accent-soft: rgba(244, 114, 182, 0.18);
+      --accent-text: #1b1132;
+      --border-color: rgba(216, 180, 254, 0.24);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 20%, var(--bg-secondary), var(--bg-primary) 75%);
+      color: var(--text-primary);
+      transition: background 0.35s ease, color 0.3s ease;
+      user-select: none;
+    }
+
+    /* Scalable slide typography container */
+    #slide-scaler {
+      font-size: calc(16px * var(--font-scale));
+      transition: font-size 0.15s ease-out;
+    }
+
+    .s-title-xl { font-size: 2.75em; line-height: 1.22; font-weight: 800; letter-spacing: -0.02em; }
+    .s-title-lg { font-size: 2.1em; line-height: 1.28; font-weight: 800; letter-spacing: -0.02em; }
+    .s-title-md { font-size: 1.55em; line-height: 1.35; font-weight: 700; }
+    .s-body-lg  { font-size: 1.25em; line-height: 1.6; }
+    .s-body     { font-size: 1.05em; line-height: 1.65; }
+    .s-small    { font-size: 0.88em; line-height: 1.5; }
+
+    .theme-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-glow);
+      backdrop-filter: blur(12px);
+      transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+    }
+
+    .theme-subcard {
+      background: var(--bg-card-subtle);
+      border: 1px solid var(--border-color);
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .accent-badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-color);
+    }
+
+    .accent-btn {
+      background: var(--accent);
+      color: var(--accent-text);
+      font-weight: 700;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .accent-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .accent-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Slide Transition */
+    @keyframes slideEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .slide-animate {
+      animation: slideEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom Scrollbar inside slide if font is enlarged heavily */
+    #slide-scroll-area {
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent) transparent;
+      user-select: text;
+    }
+    #slide-scroll-area::-webkit-scrollbar {
+      width: 6px;
+    }
+    #slide-scroll-area::-webkit-scrollbar-thumb {
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    /* Bottom hover dock */
+    #bottom-hover-zone {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 44px;
+      z-index: 40;
+    }
+
+    #bottom-dock {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%) translateY(130%);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      z-index: 50;
+    }
+
+    #bottom-hover-zone:hover + #bottom-dock,
+    #bottom-dock:hover,
+    #bottom-dock.visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Chalkboard custom style for Slide 43 */
+    .chalkboard-surface {
+      background: radial-gradient(circle at 30% 30%, #2d5a3c, #1c3d27 80%);
+      border: 10px solid #b87a4b;
+      box-shadow: inset 0 0 30px rgba(0,0,0,0.45), 0 15px 35px rgba(0,0,0,0.35);
+      color: #f8fafc;
+    }
+  </style>
+</head>
+<body data-theme="navy" class="flex flex-col justify-between h-screen w-screen overflow-hidden">
+
+  <!-- Top Minimal Header & Floating Right Controls -->
+  <header class="fixed top-0 left-0 right-0 z-40 flex items-center justify-between px-4 sm:px-7 py-3 pointer-events-none">
+    <!-- Left Breadcrumb -->
+    <div class="pointer-events-auto flex items-center gap-2.5 px-3.5 py-1.5 rounded-full theme-card text-xs sm:text-sm">
+      <span id="header-module-pill" class="px-2.5 py-0.5 rounded-full font-bold accent-badge">모듈 1 / 7</span>
+      <span id="header-module-title" class="font-medium truncate max-w-[160px] sm:max-w-xs" style="color: var(--text-secondary);">과정 소개 및 자기소개</span>
+      <span class="opacity-40">|</span>
+      <span id="header-slide-counter" class="font-mono font-bold" style="color: var(--accent);">1 / 44</span>
+    </div>
+
+    <!-- Right Controls: Tone Switcher & Font Size Controls -->
+    <div class="pointer-events-auto flex items-center gap-2 sm:gap-3 px-3 py-1.5 rounded-full theme-card">
+      <!-- 5 Theme Color Dots -->
+      <div class="flex items-center gap-1.5 pr-2 border-r" style="border-color: var(--border-color);" title="전체 톤 색상 변경">
+        <button onclick="setTheme('navy')" data-theme-btn="navy" title="딥 네이비 & 골드" class="w-5 h-5 rounded-full border-2 border-white/70 transition-transform hover:scale-110 focus:outline-none" style="background: linear-gradient(135deg, #0b132b 50%, #f59e0b 50%);"></button>
+        <button onclick="setTheme('terracotta')" data-theme-btn="terracotta" title="웜 베이지 & 테라코타" class="w-5 h-5 rounded-full border-2 border-white/70 transition-transform hover:scale-110 focus:outline-none" style="background: linear-gradient(135deg, #f6efe6 50%, #c85a32 50%);"></button>
+        <button onclick="setTheme('forest')" data-theme-btn="forest" title="포레스트 세이지 그린" class="w-5 h-5 rounded-full border-2 border-white/70 transition-transform hover:scale-110 focus:outline-none" style="background: linear-gradient(135deg, #10241d 50%, #34d399 50%);"></button>
+        <button onclick="setTheme('light')" data-theme-btn="light" title="모던 라이트 화이트" class="w-5 h-5 rounded-full border-2 border-slate-400 transition-transform hover:scale-110 focus:outline-none" style="background: linear-gradient(135deg, #ffffff 50%, #2563eb 50%);"></button>
+        <button onclick="setTheme('royal')" data-theme-btn="royal" title="로열 인디고 퍼플" class="w-5 h-5 rounded-full border-2 border-white/70 transition-transform hover:scale-110 focus:outline-none" style="background: linear-gradient(135deg, #1b1132 50%, #f472b6 50%);"></button>
+      </div>
+
+      <!-- Font Size Controls (Syncs with Up/Down Arrow Keys) -->
+      <div class="flex items-center gap-1" title="글자 크기 조절 (키보드 ↑ / ↓)">
+        <button onclick="changeFontScale(-0.1)" class="px-2 py-0.5 rounded-lg text-xs sm:text-sm font-bold hover:bg-white/10 transition" aria-label="글자 축소">A-</button>
+        <button onclick="resetFontScale()" id="font-scale-display" class="px-2 py-0.5 rounded-lg text-xs font-mono font-semibold accent-badge min-w-[48px] text-center" title="기본 크기로 초기화">100%</button>
+        <button onclick="changeFontScale(0.1)" class="px-2 py-0.5 rounded-lg text-xs sm:text-sm font-bold hover:bg-white/10 transition" aria-label="글자 확대">A+</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subtle Side Navigation Click Zones -->
+  <button onclick="prevSlide()" title="이전 슬라이드 (←)" class="fixed left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 p-2.5 sm:p-3 rounded-full theme-card opacity-35 hover:opacity-100 transition-opacity focus:outline-none">
+    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+  </button>
+  <button onclick="nextSlide()" title="다음 슬라이드 (→)" class="fixed right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 p-2.5 sm:p-3 rounded-full theme-card opacity-35 hover:opacity-100 transition-opacity focus:outline-none">
+    <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+  </button>
+
+  <!-- Main Slide Stage -->
+  <main id="slide-scroll-area" class="flex-1 w-full h-full overflow-y-auto flex items-center justify-center px-6 sm:px-16 pt-16 pb-14">
+    <div id="slide-scaler" class="w-full max-w-6xl mx-auto my-auto">
+      <div id="slide-content" class="slide-animate"></div>
+    </div>
+  </main>
+
+  <!-- Bottom Edge Hover Trigger Zone -->
+  <div id="bottom-hover-zone" title="마우스를 올리면 모듈 이동 바가 나타납니다"></div>
+
+  <!-- Bottom Hover Floating Module & Slide Dock -->
+  <nav id="bottom-dock" class="w-[95vw] max-w-5xl rounded-2xl theme-card px-4 py-3 flex flex-col gap-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- Current Module / Total Modules Status -->
+      <div class="flex items-center gap-2.5">
+        <span id="dock-module-badge" class="px-3 py-1 rounded-xl text-xs sm:text-sm font-extrabold accent-btn">현재 모듈 1 / 7</span>
+        <span id="dock-module-name" class="text-sm sm:text-base font-bold">과정 소개 및 자기소개</span>
+      </div>
+
+      <!-- Slide Quick Jump & Pin Controls -->
+      <div class="flex items-center gap-2 text-xs sm:text-sm">
+        <button onclick="prevSlide()" class="px-2.5 py-1 rounded-lg theme-subcard hover:opacity-80 font-semibold">◀ 이전</button>
+        <select id="slide-select" onchange="goToSlide(Number(this.value))" class="px-2.5 py-1 rounded-lg theme-subcard font-medium focus:outline-none max-w-[200px] sm:max-w-[260px]" style="color: var(--text-primary); background-color: var(--bg-secondary);">
+        </select>
+        <button onclick="nextSlide()" class="px-2.5 py-1 rounded-lg theme-subcard hover:opacity-80 font-semibold">다음 ▶</button>
+        <button id="pin-dock-btn" onclick="togglePinDock()" class="px-2.5 py-1 rounded-lg theme-subcard font-semibold flex items-center gap-1" title="하단 바 고정/해제">
+          <span>📌</span><span id="pin-dock-text">고정</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 7 Modules Quick Navigation Pills -->
+    <div id="module-pills-container" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-1.5"></div>
+  </nav>
+
+  <!-- Toast Notification for Copy & Shortcuts -->
+  <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full accent-btn shadow-xl text-sm font-bold opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+    <span id="toast-icon">✅</span>
+    <span id="toast-message">클립보드에 복사되었습니다!</span>
+  </div>
+
+  <!-- Hidden Textarea for Reliable iFrame Clipboard Copy -->
+  <textarea id="clipboard-helper" class="fixed -left-[9999px] top-0" aria-hidden="true"></textarea>
+
+  <script>
+    // =========================================================================
+    // 1. MODULE & SLIDE DATA (Complete 44 Slides organized into 7 Modules)
+    // =========================================================================
+    const modules = [
+      { id: 1, title: "과정 소개 & 자기소개", startSlide: 0 },
+      { id: 2, title: "마음을 여는 의사소통 개요", startSlide: 7 },
+      { id: 3, title: "1. 듣기의 기술 - 경청", startSlide: 8 },
+      { id: 4, title: "2. 말하기 - 공감과 인교감", startSlide: 14 },
+      { id: 5, title: "3. 질문하기 - 바람직한 모습", startSlide: 21 },
+      { id: 6, title: "소통의 핵심 & Future Self", startSlide: 26 },
+      { id: 7, title: "매일 실천 노트 & 클로징", startSlide: 41 }
+    ];
+
+    const slides = [
+      // ---------------- MODULE 1: INTRO & ICEBREAKING (1-7) ----------------
+      {
+        module: 1,
+        title: "표지: 마음을 여는 의사소통",
+        render: () => `
+          <div class="theme-card rounded-3xl p-8 sm:p-14 text-center relative overflow-hidden">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full accent-badge s-small font-bold mb-6">
+              <span>국방대학교 특별 강연 교안</span>
+              <span>•</span>
+              <span>HEART-OPENING COMMUNICATION</span>
+            </div>
+            <h1 class="s-title-xl mb-6" style="color: var(--text-primary);">
+              마음을 여는 <span style="color: var(--accent);">의사소통</span>
+            </h1>
+            <p class="s-body-lg max-w-2xl mx-auto mb-10" style="color: var(--text-secondary);">
+              경청·공감·바람직한 질문을 통해 상대와 나의 마음을 연결하는 실천 커뮤니케이션
+            </p>
+            <div class="inline-block theme-subcard rounded-2xl px-7 py-5 text-left sm:text-center">
+              <p class="s-body font-semibold" style="color: var(--text-secondary);">㈜ 인컬리지 영성심리연구소 소장</p>
+              <p class="s-body font-semibold mb-2" style="color: var(--text-secondary);">국제사이버대 상담심리학과 특임 교수</p>
+              <p class="s-title-md tracking-widest" style="color: var(--accent);">최 영 임</p>
+            </div>
+            <div class="mt-8 s-small opacity-70 flex flex-wrap justify-center gap-4">
+              <span>⌨️ 좌/우 방향키(←/→): 슬라이드 이동</span>
+              <span>↕️ 상/하 방향키(↑/↓): 글자 크기 조절</span>
+              <span>🖱️ 화면 하단 마우스 이동: 모듈 바로가기</span>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 1,
+        title: "최영임 박사의 진실 or 거짓 (퀴즈)",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">ICE-BREAKING QUIZ</span>
+                <h2 class="s-title-lg mt-2">최영임 박사의 <span style="color: var(--accent);">진실 or 거짓</span></h2>
+              </div>
+              <button onclick="nextSlide()" class="accent-btn px-5 py-2.5 rounded-xl s-small shadow-md">정답 확인하기 →</button>
+            </div>
+            <p class="s-body mb-6" style="color: var(--text-secondary);">다음 5가지 이야기 중 최영임 박사의 실제 삶은 무엇일까요?</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${[
+                { num: 1, text: "가출 소녀였다." },
+                { num: 2, text: "검정고시 출신이다." },
+                { num: 3, text: "TV에 출연했다." },
+                { num: 4, text: "작가다." },
+                { num: 5, text: "특허를 출원했다." }
+              ].map(item => `
+                <div class="theme-subcard rounded-2xl p-6 flex items-center gap-4 hover:scale-[1.02] transition-transform">
+                  <span class="w-11 h-11 rounded-2xl accent-btn flex items-center justify-center s-body-lg shrink-0">${item.num}</span>
+                  <span class="s-body-lg font-bold">${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 1,
+        title: "최영임 박사의 진실 or 거짓 (정답 공개)",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-10">
+            <div class="flex flex-col lg:flex-row items-center gap-8">
+              <!-- Instructor Card -->
+              <div class="w-full lg:w-1/3 theme-subcard rounded-2xl p-6 text-center shrink-0">
+                <div class="w-32 h-32 mx-auto rounded-full flex items-center justify-center mb-4 border-4 shadow-lg" style="border-color: var(--accent); background: var(--accent-soft);">
+                  <svg class="w-16 h-16" style="color: var(--accent);" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+                </div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">모두 진실 (ALL TRUE!)</span>
+                <h3 class="s-title-md mt-3">최영임 박사</h3>
+                <p class="s-small mt-1" style="color: var(--text-secondary);">㈜ 인컬리지 영성심리연구소 소장<br/>국제사이버대 상담심리학과 특임교수</p>
+              </div>
+
+              <!-- 6 True Facts -->
+              <div class="w-full lg:w-2/3">
+                <h2 class="s-title-lg mb-4">최영임 박사의 <span style="color: var(--accent);">진실 or 거짓</span> 공개</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  ${[
+                    { num: 1, text: "가출 소녀였다.", tag: "TRUE" },
+                    { num: 2, text: "노숙자 생활을 했다.", tag: "BONUS TRUE" },
+                    { num: 3, text: "검정고시 출신이다.", tag: "TRUE" },
+                    { num: 4, text: "베스트셀러 작가다.", tag: "TRUE" },
+                    { num: 5, text: "TV에 출연했다.", tag: "TRUE" },
+                    { num: 6, text: "특허가 있다.", tag: "TRUE" }
+                  ].map(item => `
+                    <div class="theme-subcard rounded-2xl p-4 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl accent-btn flex items-center justify-center s-body shrink-0">${item.num}</span>
+                        <span class="s-body font-bold">${item.text}</span>
+                      </div>
+                      <span class="accent-badge px-2.5 py-0.5 rounded-full text-xs font-extrabold shrink-0">${item.tag}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 1,
+        title: "명사형 자기소개 – 3단어 고르기",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">SELF-INTRODUCTION 01</span>
+            <h2 class="s-title-lg mt-2 mb-6">명사형 자기소개 – <span style="color: var(--accent);">3단어 고르기</span></h2>
+
+            <div class="grid grid-cols-3 gap-4 mb-7">
+              ${["1. 박사", "2. 강사", "3. 저자"].map(w => `
+                <div class="theme-subcard rounded-2xl py-5 px-4 text-center border-2" style="border-color: var(--accent);">
+                  <span class="s-title-md" style="color: var(--accent);">${w}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="space-y-4">
+              <div class="theme-subcard rounded-2xl p-5 flex items-center justify-between gap-4 opacity-75">
+                <p class="s-body line-through">MBTI와 영어교육 박사, 영성을 일깨우는 강사, 7권의 책 저자(2권 베스트셀러)</p>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-white/10 shrink-0">이전 소개</span>
+              </div>
+              <div class="theme-subcard rounded-2xl p-6 border-2" style="border-color: var(--accent);">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <p class="s-body-lg font-bold">
+                    “MBTI와 영어교육 <span style="color: var(--accent);">박사</span>, 영성을 일깨우는 <span style="color: var(--accent);">강사</span>, <span style="color: var(--accent);">10권의 책 저자</span>(2권 베스트셀러)”
+                  </p>
+                  <button onclick="copyText('MBTI와 영어교육 박사, 영성을 일깨우는 강사, 10권의 책 저자(2권 베스트셀러)')" class="accent-btn px-4 py-2 rounded-xl s-small shrink-0">📋 복사</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 1,
+        title: "명사형 자기소개 실습",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">실습 ACTIVITY</span>
+                <h2 class="s-title-lg mt-2">나를 표현하는 <span style="color: var(--accent);">3개의 단어(명사)</span>를 적어 주세요!</h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['noun-1','noun-2','noun-3','noun-sentence'], '명사형 자기소개')" class="accent-btn px-5 py-2.5 rounded-xl s-small shadow-md">📋 프롬프트 복사</button>
+            </div>
+            <p class="s-body mb-6" style="color: var(--text-secondary);">예시: MBTI와 영어교육 박사, 영성을 일깨우는 강사, 10권의 책 저자</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+              ${[1, 2, 3].map(n => `
+                <div class="theme-subcard rounded-2xl p-4">
+                  <label class="s-small font-bold block mb-2" style="color: var(--accent);">단어 ${n}</label>
+                  <input id="noun-${n}" type="text" placeholder="예: ${n===1?'리더':n===2?'상담가':'작가'}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-5">
+              <label class="s-small font-bold block mb-2" style="color: var(--accent);">나의 한 줄 명사형 자기소개 문장</label>
+              <input id="noun-sentence" type="text" placeholder="3개의 명사를 연결해 나를 소개하는 한 문장을 완성해 보세요." class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 1,
+        title: "동사형 자기소개 – 3단어 고르기",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">SELF-INTRODUCTION 02</span>
+            <h2 class="s-title-lg mt-2 mb-6">동사형 자기소개 – <span style="color: var(--accent);">3단어 고르기</span></h2>
+
+            <div class="grid grid-cols-3 gap-4 mb-7">
+              ${["1. 주다", "2. 찾다", "3. 낫다"].map(w => `
+                <div class="theme-subcard rounded-2xl py-5 px-4 text-center border-2" style="border-color: var(--accent);">
+                  <span class="s-title-md" style="color: var(--accent);">${w}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="space-y-4">
+              <div class="theme-subcard rounded-2xl p-4 opacity-70">
+                <p class="s-small" style="color: var(--text-muted);">명사형 소개: MBTI와 영어교육 박사, 영성을 일깨우는 강사, 7권의 책 저자(2권 베스트셀러)</p>
+              </div>
+              <div class="theme-subcard rounded-2xl p-6 border-2" style="border-color: var(--accent);">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <p class="s-title-md">
+                    “영감 <span style="color: var(--accent);">주고</span>, 자아를 <span style="color: var(--accent);">찾으며</span>, <span style="color: var(--accent);">치유하는</span> 중입니다.”
+                  </p>
+                  <button onclick="copyText('영감 주고, 자아를 찾으며, 치유하는 중입니다.')" class="accent-btn px-4 py-2 rounded-xl s-small shrink-0">📋 복사</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 1,
+        title: "동사형 자기소개 실습",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">실습 ACTIVITY</span>
+                <h2 class="s-title-lg mt-2">나를 표현하는 <span style="color: var(--accent);">3개의 동사</span>를 적어 주세요!</h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['verb-1','verb-2','verb-3','verb-sentence'], '동사형 자기소개')" class="accent-btn px-5 py-2.5 rounded-xl s-small shadow-md">📋 프롬프트 복사</button>
+            </div>
+            <p class="s-body mb-6" style="color: var(--text-secondary);">예시: 영감 주고, 자아를 찾으며, 치유하는 중입니다.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-5">
+              ${[1, 2, 3].map(n => `
+                <div class="theme-subcard rounded-2xl p-4">
+                  <label class="s-small font-bold block mb-2" style="color: var(--accent);">동사 ${n}</label>
+                  <input id="verb-${n}" type="text" placeholder="예: ${n===1?'경청하다':n===2?'성장하다':'연결하다'}" class="w-full px-3.5 py-2.5 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-5">
+              <label class="s-small font-bold block mb-2" style="color: var(--accent);">나의 살아 움직이는 동사형 자기소개</label>
+              <input id="verb-sentence" type="text" placeholder="예: 마음을 듣고, 가능성을 찾으며, 함께 성장하는 중입니다." class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+            </div>
+          </div>
+        `
+      },
+
+      // ---------------- MODULE 2: OVERVIEW (8) ----------------
+      {
+        module: 2,
+        title: "마음을 여는 의사소통 3가지 기둥",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-12">
+            <div class="text-center mb-9">
+              <span class="accent-badge px-3.5 py-1 rounded-full s-small font-bold">CORE FRAMEWORK</span>
+              <h2 class="s-title-lg mt-3">마음을 여는 의사소통</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              ${[
+                {
+                  num: "1",
+                  title: "듣기 – 경청하기",
+                  desc: "상대의 말 너머 감정과 의미를 온전히 귀 기울여 듣기",
+                  icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>`
+                },
+                {
+                  num: "2",
+                  title: "말하기 – 공감으로 말하기",
+                  desc: "판단이나 반박 대신 미러링과 인교감 기법으로 다가가는 대화",
+                  icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>`
+                },
+                {
+                  num: "3",
+                  title: "질문하기 – 바람직한 모습에 초점",
+                  desc: "과거의 원인 추궁이 아닌 미래의 해결과 자원을 깨우는 질문",
+                  icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>`
+                }
+              ].map(card => `
+                <div class="theme-subcard rounded-2xl p-6 flex flex-col justify-between relative overflow-hidden">
+                  <div>
+                    <div class="flex items-center justify-between mb-4">
+                      <span class="w-11 h-11 rounded-2xl accent-btn flex items-center justify-center s-title-md">${card.num}</span>
+                      <svg class="w-8 h-8 opacity-75" style="color: var(--accent);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">${card.icon}</svg>
+                    </div>
+                    <h3 class="s-title-md mb-3">${card.title}</h3>
+                    <p class="s-body" style="color: var(--text-secondary);">${card.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `
+      },
+
+      // ---------------- MODULE 3: LISTENING (9-14) ----------------
+      {
+        module: 3,
+        title: "1. 듣기의 기술 - 경청 Question!",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-12 text-center">
+            <span class="accent-badge px-3.5 py-1 rounded-full s-small font-bold">1. 듣기의 기술 - 경청</span>
+            <h2 class="s-title-lg mt-4 mb-6">Question!</h2>
+            <div class="theme-subcard rounded-2xl p-7 max-w-3xl mx-auto mb-7">
+              <p class="s-title-md mb-4">“설득을 잘 하려면 상대가 어느 정도 말하는 것이 좋을까요?”</p>
+              <p class="s-body-lg font-bold" style="color: var(--accent);">대화할 때 나와 상대의 대화 비중은? 몇 : 몇 (10점 만점)</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              ${["5 : 5", "6 : 4", "7 : 3", "8 : 2"].map(ratio => `
+                <button onclick="showToast('선택하신 비율: ${ratio} — 다음 슬라이드에서 정답을 확인하세요!')" class="theme-subcard hover:scale-105 transition-transform px-6 py-3 rounded-2xl s-title-md font-bold">
+                  ${ratio}
+                </button>
+              `).join('')}
+            </div>
+            <p class="s-small mt-6 opacity-60">이미지 출처 : http://blog.naver.com/jit000/220503946782</p>
+          </div>
+        `
+      },
+      {
+        module: 3,
+        title: "1. 듣기의 기술 - <EBS 설득의 비밀> 7 : 3",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-12 text-center">
+            <span class="accent-badge px-3.5 py-1 rounded-full s-small font-bold">1. 듣기의 기술 - 경청</span>
+            <h2 class="s-title-lg mt-3 mb-6">&lt;EBS 설득의 비밀&gt; 황금 비율</h2>
+
+            <div class="max-w-2xl mx-auto theme-subcard rounded-3xl p-8 mb-6 border-2" style="border-color: var(--accent);">
+              <div class="flex items-center justify-center gap-6 mb-5">
+                <div class="text-center">
+                  <div class="s-title-xl" style="color: var(--accent);">7</div>
+                  <div class="s-body font-bold">상대방 말하기</div>
+                </div>
+                <div class="s-title-xl opacity-50">:</div>
+                <div class="text-center">
+                  <div class="s-title-xl">3</div>
+                  <div class="s-body font-bold">나의 말하기</div>
+                </div>
+              </div>
+              <!-- Visual Bar -->
+              <div class="w-full h-5 rounded-full overflow-hidden flex bg-black/20 mb-5">
+                <div class="h-full accent-btn flex items-center justify-center text-xs" style="width: 70%;">70% 경청</div>
+                <div class="h-full flex items-center justify-center text-xs opacity-80" style="width: 30%;">30% 발화</div>
+              </div>
+              <p class="s-title-md" style="color: var(--accent);">“대화의 주도권을 넘겨라!”</p>
+            </div>
+            <p class="s-small opacity-60">이미지 출처 : http://blog.naver.com/jit000/220503946782</p>
+          </div>
+        `
+      },
+      {
+        module: 3,
+        title: "경청 스킬(Listening Skill) 4단계",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">LISTENING LEVELS</span>
+            <h2 class="s-title-lg mt-2 mb-7">경청 스킬 (Listening Skill)</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${[
+                { step: "STEP 1", title: "경청을 가장하기", desc: "“니 말 끝나자마자 내 얘기 할꺼야!”", highlight: false },
+                { step: "STEP 2", title: "선택적 경청", desc: "듣고 싶은 말만 골라서 듣는다.", highlight: false },
+                { step: "STEP 3", title: "주의 깊은 경청", desc: "상대에게 관심을 가지고 집중해 듣는다.", highlight: false },
+                { step: "STEP 4", title: "공감적 경청", desc: "감정을 같이 듣는다. “이 사람 인생에서 이런 의미겠구나!”", highlight: true }
+              ].map(item => `
+                <div class="theme-subcard rounded-2xl p-6 flex flex-col justify-between ${item.highlight ? 'border-2' : ''}" style="${item.highlight ? 'border-color: var(--accent);' : ''}">
+                  <div>
+                    <span class="${item.highlight ? 'accent-btn' : 'accent-badge'} px-2.5 py-0.5 rounded-full text-xs font-bold">${item.step}</span>
+                    <h3 class="s-title-md mt-3 mb-3" style="${item.highlight ? 'color: var(--accent);' : ''}">${item.title}</h3>
+                    <p class="s-body" style="color: var(--text-secondary);">${item.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 3,
+        title: "듣기 후 반응 실습",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">실습 PRACTICE</span>
+                <h2 class="s-title-lg mt-2">듣기 후 반응 실습 – 나라면 뭐라고 말할지 적어주세요!</h2>
+              </div>
+              <button onclick="copyText('상황: 노후 대비를 하고 싶은데 자금 여유가 없어요. 이런 제 상황이 너무 속상하네요.\\n나의 첫 반응: ')" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 실습 문구 복사</button>
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-6 mb-6 border-l-4" style="border-left-color: var(--accent);">
+              <p class="s-small font-bold mb-1" style="color: var(--accent);">상대방의 호소</p>
+              <p class="s-title-md">“노후 대비를 하고 싶은데 자금 여유가 없어요. 이런 제 상황이 너무 속상하네요.”</p>
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-5">
+              <label class="s-small font-bold block mb-2">나의 반응 적어보기</label>
+              <textarea rows="3" placeholder="상대방의 이 말을 들었을 때 평소 나라면 어떤 대답을 했을까요?" class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);"></textarea>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 3,
+        title: "듣기 후 반응 – 안 좋은 예 4가지",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">CAUTION</span>
+            <h2 class="s-title-lg mt-2 mb-6">듣기 후 반응 – <span style="color: var(--accent);">안 좋은 예</span></h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${[
+                { num: 1, title: "조언하기, 가르치려 들기", quote: "“그럴 땐 이렇게 하는 게 좋아요.”" },
+                { num: 2, title: "한술 더 뜨기", quote: "“저는 더 심했어요.”" },
+                { num: 3, title: "다른 말로 돌리기", quote: "“그런데 제가 어제 이런 일이 있었어요.”" },
+                { num: 4, title: "심문하기", quote: "“누가? 왜? 얼마 동안 그랬는데요?”" }
+              ].map(item => `
+                <div class="theme-subcard rounded-2xl p-6 flex items-start gap-4">
+                  <span class="w-10 h-10 rounded-xl accent-btn flex items-center justify-center s-body-lg shrink-0">${item.num}</span>
+                  <div>
+                    <h3 class="s-title-md mb-1.5">${item.title}</h3>
+                    <p class="s-body" style="color: var(--text-secondary);">${item.quote}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 3,
+        title: "듣기 후 반응 – 반영하기 실습",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">REFLECTIVE LISTENING</span>
+                <h2 class="s-title-lg mt-2">듣기 후 반응 – <span style="color: var(--accent);">반영하기</span> 실습</h2>
+              </div>
+              <button onclick="copyText('그렇군요! 노후 대비를 하고 싶으신데 자금 여유가 없어서 많이 속상하시군요.')" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 반영하기 모범답안 복사</button>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+              ${[
+                { n: 1, t: "들은 내용을 기억하기 위해서 경청한다." },
+                { n: 2, t: "나의 판단이나 피드백, 충고 등은 하지 않는다." },
+                { n: 3, t: "“그렇군요!”" },
+                { n: 4, t: "들은 내용을 기억 후 다시 한 번 말해준다." }
+              ].map(s => `
+                <div class="theme-subcard rounded-2xl p-4">
+                  <span class="accent-btn w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs mb-2">${s.n}</span>
+                  <p class="s-small font-semibold">${s.t}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-5 border-2" style="border-color: var(--accent);">
+              <p class="s-small font-bold mb-1" style="color: var(--accent);">실습 문제: 듣기 후 반영하기 반응을 적어주세요</p>
+              <p class="s-body font-bold mb-3">“노후 대비를 하고 싶은데 자금 여유가 없어요. 이런 제 상황이 너무 속상하네요.”</p>
+              <input type="text" placeholder="예: 그렇군요! 노후 준비를 하고 싶으신데 여유가 없어서 정말 속상하시군요." class="w-full px-4 py-2.5 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+            </div>
+          </div>
+        `
+      },
+
+      // ---------------- MODULE 4: SPEAKING & IN-GYO-GAM (15-21) ----------------
+      {
+        module: 4,
+        title: "2. 말하기 – 상대에게 피드백 실습",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-12 text-center">
+            <span class="accent-badge px-3.5 py-1 rounded-full s-small font-bold">2. 말하기 – 상대에게 피드백</span>
+            <div class="max-w-2xl mx-auto theme-subcard rounded-3xl p-8 my-7 border-2" style="border-color: var(--accent);">
+              <p class="s-title-lg mb-4">“내가 너무 못생겨서 속상해요.”</p>
+              <p class="s-title-md" style="color: var(--accent);">나의 대답은?</p>
+            </div>
+            <div class="max-w-2xl mx-auto flex flex-col sm:flex-row gap-3">
+              <input id="feedback-practice-input" type="text" placeholder="상대방에게 어떤 말을 건네시겠습니까?" class="flex-1 px-4 py-3 rounded-xl theme-subcard focus:outline-none s-body" style="color: var(--text-primary);" />
+              <button onclick="copyPromptFromInputs(['feedback-practice-input'], '말하기 피드백 실습')" class="accent-btn px-5 py-3 rounded-xl s-small shrink-0">📋 나의 대답 복사</button>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 4,
+        title: "2. 말하기 – 대화의 3가지 유형",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">2. 말하기 – 피드백 유형</span>
+            <h2 class="s-title-lg mt-2 mb-6">“내가 너무 못생겨서 속상해요.”에 대한 3가지 반응</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="theme-subcard rounded-2xl p-6 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn w-9 h-9 rounded-xl inline-flex items-center justify-center mb-3">1</span>
+                <h3 class="s-title-md mb-1" style="color: var(--accent);">다가가는 대화</h3>
+                <p class="s-small font-bold mb-3">(공감, 미러링)</p>
+                <p class="s-body font-semibold">“속상해요” → “속상하시군요”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6">
+                <span class="accent-badge w-9 h-9 rounded-xl inline-flex items-center justify-center font-bold mb-3">2</span>
+                <h3 class="s-title-md mb-1">멀어지는 대화</h3>
+                <p class="s-small font-bold mb-3" style="color: var(--text-muted);">(분석, 동문서답)</p>
+                <p class="s-body">“속상해요” → “왜요?” / “맛있는 거 먹으러 가요”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6">
+                <span class="accent-badge w-9 h-9 rounded-xl inline-flex items-center justify-center font-bold mb-3">3</span>
+                <h3 class="s-title-md mb-1">원수되는 대화</h3>
+                <p class="s-small font-bold mb-3" style="color: var(--text-muted);">(즉각 반박)</p>
+                <p class="s-body">“속상해요” → “너 예뻐, 뭐가 속상해, 안 속상한 거야”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 4,
+        title: "공감 대화법 – 인교감 기법",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11 text-center">
+            <span class="accent-badge px-3.5 py-1 rounded-full s-small font-bold">공감 대화법</span>
+            <h2 class="s-title-lg mt-2 mb-2">반대유형을 만났을 때 효과적인 대화법</h2>
+            <p class="s-title-xl mb-8" style="color: var(--accent);">인 · 교 · 감 기법</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+              <div class="theme-subcard rounded-2xl p-6 border-t-4" style="border-top-color: var(--accent);">
+                <div class="s-small font-bold opacity-75">Acknowledge</div>
+                <h3 class="s-title-lg my-1">인정</h3>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“빛나네!”</p>
+                <p class="s-small mt-2" style="color: var(--text-secondary);">상대방 유형의 고유한 강점과 매력을 먼저 인정하기</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6 border-t-4" style="border-top-color: var(--accent);">
+                <div class="s-small font-bold opacity-75">Correct</div>
+                <h3 class="s-title-lg my-1">교정</h3>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“필요해!”</p>
+                <p class="s-small mt-2" style="color: var(--text-secondary);">비난이 아닌 나-전달법(I-message)으로 나의 필요 요청하기</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6 border-t-4" style="border-top-color: var(--accent);">
+                <div class="s-small font-bold opacity-75">Thank</div>
+                <h3 class="s-title-lg my-1">감사</h3>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“감사해!”</p>
+                <p class="s-small mt-2" style="color: var(--text-secondary);">함께 맞춰주고 배려해 주는 상대의 태도에 감사 표현하기</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 4,
+        title: "외향형(E) → 내향형(I) 인교감 기법 사례",
+        render: () => {
+          const fullText = "[외향형(E) → 내향형(I) 인교감 대화]\n• 인정: 너의 신중한 모습이 나에게 신뢰와 안정감을 주는 것 같아. (너의 신중함이 빛나네!)\n• 교정: 하지만 나는 때때로 대화를 이어가기 위해 너의 반응이 필요해. (너의 반응이 필요해!)\n• 감사: 항상 내 말을 경청해줘서 고마워. (경청해줘서 고마워!)";
+          return `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">MBTI 인교감 사례 01</span>
+                <h2 class="s-title-lg mt-2"><span style="color: var(--accent);">외향형(E)</span>이 내향형(I)과의 의사소통 시 인교감 기법</h2>
+              </div>
+              <button onclick="copyText(${JSON.stringify(fullText)})" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 예문 전체 복사</button>
+            </div>
+
+            <div class="space-y-4">
+              <div class="theme-subcard rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small mr-2">인정</span>
+                  <span class="s-body-lg font-semibold">너의 신중한 모습이 나에게 신뢰와 안정감을 주는 것 같아.</span>
+                </div>
+                <span class="s-body font-bold shrink-0" style="color: var(--accent);">(너의 신중함이 빛나네!)</span>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small mr-2">교정</span>
+                  <span class="s-body-lg font-semibold">하지만 나는 때때로 대화를 이어가기 위해 너의 반응이 필요해.</span>
+                </div>
+                <span class="s-body font-bold shrink-0" style="color: var(--accent);">(너의 반응이 필요해!)</span>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small mr-2">감사</span>
+                  <span class="s-body-lg font-semibold">항상 내 말을 경청해줘서 고마워.</span>
+                </div>
+                <span class="s-body font-bold shrink-0" style="color: var(--accent);">(경청해줘서 고마워!)</span>
+              </div>
+            </div>
+          </div>
+        `;}
+      },
+      {
+        module: 4,
+        title: "내향형(I) → 외향형(E) 인교감 기법 사례",
+        render: () => {
+          const fullText = "[내향형(I) → 외향형(E) 인교감 대화]\n• 인정: 너의 활기찬 모습이 나에게도 생기를 불어넣어 주는 것 같아. (너의 생동감이 빛나네!)\n• 교정: 하지만 나는 때때로 대답을 하기 위해 생각할 시간이 필요해. (생각할 시간이 필요해!)\n• 감사: 항상 먼저 말 걸어주고 내게 다가와 줘서 고마워. (다가와 줘서 고마워!)";
+          return `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">MBTI 인교감 사례 02</span>
+                <h2 class="s-title-lg mt-2"><span style="color: var(--accent);">내향형(I)</span>이 외향형(E)과의 의사소통 시 인교감 기법</h2>
+              </div>
+              <button onclick="copyText(${JSON.stringify(fullText)})" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 예문 전체 복사</button>
+            </div>
+
+            <div class="space-y-4">
+              <div class="theme-subcard rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small mr-2">인정</span>
+                  <span class="s-body-lg font-semibold">너의 활기찬 모습이 나에게도 생기를 불어넣어 주는 것 같아.</span>
+                </div>
+                <span class="s-body font-bold shrink-0" style="color: var(--accent);">(너의 생동감이 빛나네!)</span>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small mr-2">교정</span>
+                  <span class="s-body-lg font-semibold">하지만 나는 때때로 대답을 하기 위해 생각할 시간이 필요해.</span>
+                </div>
+                <span class="s-body font-bold shrink-0" style="color: var(--accent);">(생각할 시간이 필요해!)</span>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small mr-2">감사</span>
+                  <span class="s-body-lg font-semibold">항상 먼저 말 걸어주고 내게 다가와 줘서 고마워.</span>
+                </div>
+                <span class="s-body font-bold shrink-0" style="color: var(--accent);">(다가와 줘서 고마워!)</span>
+              </div>
+            </div>
+          </div>
+        `;}
+      },
+      {
+        module: 4,
+        title: "반대 유형과 효율적인 대화 방법 - MBTI 적용",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">MBTI 적용 요약 (p. 23)</span>
+                <h2 class="s-title-lg mt-2">반대 유형과 효율적인 대화 방법 - 인교감 기법</h2>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="theme-subcard rounded-2xl p-6">
+                <span class="accent-btn px-3 py-1 rounded-lg s-small">인정 (Acknowledge)</span>
+                <h3 class="s-title-md mt-3 mb-2">외향 유형의 장점을 칭찬</h3>
+                <p class="s-body font-bold mb-3" style="color: var(--accent);">“E가 빛나네!”</p>
+                <ul class="s-body space-y-1.5" style="color: var(--text-secondary);">
+                  <li>• 활기차다, 생기 있다</li>
+                  <li>• 분위기를 살린다</li>
+                  <li>• 리액션이 좋다</li>
+                </ul>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6">
+                <span class="accent-btn px-3 py-1 rounded-lg s-small">교정 (Correct)</span>
+                <h3 class="s-title-md mt-3 mb-2">요구 사항 언급</h3>
+                <p class="s-body font-bold mb-3" style="color: var(--accent);">“I-message 필요해!”</p>
+                <ul class="s-body space-y-1.5" style="color: var(--text-secondary);">
+                  <li>• 지적이나 가르침보다는</li>
+                  <li>• “나는 ~이 필요해”</li>
+                  <li>• “나는 ~이 중요해”</li>
+                </ul>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6">
+                <span class="accent-btn px-3 py-1 rounded-lg s-small">감사 (Thank)</span>
+                <h3 class="s-title-md mt-3 mb-2">유형의 장점을 감사</h3>
+                <p class="s-body font-bold mb-3" style="color: var(--accent);">“E로 인해 감사해!”</p>
+                <ul class="s-body space-y-1.5" style="color: var(--text-secondary);">
+                  <li>• 빠르게 반응해줘서</li>
+                  <li>• 대답을 잘 해줘서</li>
+                  <li>• 적극적으로 참여해줘서</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 4,
+        title: "인교감 기법 도입 실습 (팀장-팀원 사례)",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">실습 WORKSHEET (p. 23)</span>
+                <h2 class="s-title-lg mt-2">인교감 기법 도입 실습</h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['ingyo-ack','ingyo-cor','ingyo-thk'], '회의 시간 인교감 기법 실습')" class="accent-btn px-5 py-2.5 rounded-xl s-small">📋 작성 문구 복사</button>
+            </div>
+            <p class="s-body-lg font-semibold mb-6" style="color: var(--accent);">
+              상황: “나는 회의를 주도하는 팀장인데, 회의 시간에 떠드는 팀원에게 인교감 기법을 도입해 문구를 작성해 보세요.”
+            </p>
+
+            <div class="space-y-4">
+              <div class="theme-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <span class="accent-btn px-4 py-2 rounded-xl s-small w-24 text-center shrink-0">인정</span>
+                <input id="ingyo-ack" type="text" placeholder="예: 회의에 늘 활기차고 적극적으로 아이디어를 내주어 팀 분위기가 밝아져 고마워요." class="flex-1 px-4 py-2.5 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+              </div>
+              <div class="theme-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <span class="accent-btn px-4 py-2 rounded-xl s-small w-24 text-center shrink-0">교정</span>
+                <input id="ingyo-cor" type="text" placeholder="예: 다만 제가 안건을 설명할 때는 모두가 집중할 수 있도록 잠시 경청해 주는 시간이 필요해요." class="flex-1 px-4 py-2.5 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+              </div>
+              <div class="theme-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <span class="accent-btn px-4 py-2 rounded-xl s-small w-24 text-center shrink-0">감사</span>
+                <input id="ingyo-thk" type="text" placeholder="예: 이렇게 협조해 주셔서 회의를 원활히 진행할 수 있어 감사합니다." class="flex-1 px-4 py-2.5 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+              </div>
+            </div>
+          </div>
+        `
+      },
+
+      // ---------------- MODULE 5: QUESTIONING (22-26) ----------------
+      {
+        module: 5,
+        title: "3. 질문하기 실습 – 나라면 뭐라고 질문할 건가요?",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">3. 질문하기 실습</span>
+                <h2 class="s-title-lg mt-2">나라면 뭐라고 질문할 건가요?</h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['q-practice-1'], '질문하기 실습')" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 나의 질문 복사</button>
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-6 mb-6 border-l-4" style="border-left-color: var(--accent);">
+              <p class="s-title-lg mb-2">“시험을 못 봤어요”</p>
+              <p class="s-body" style="color: var(--text-secondary);">(동료가 애인이 생겨서 연애 하느라고 공부를 안 한 것을 알고 있는 상태다)</p>
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-5">
+              <label class="s-small font-bold block mb-2">동료에게 건넬 나의 질문</label>
+              <input id="q-practice-1" type="text" placeholder="이 상황에서 동료에게 어떤 질문을 하시겠습니까?" class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 5,
+        title: "3. 피드백 - 원인 탐색 질문 vs 바람직한 모습에 초점을 둔 질문",
+        render: () => {
+          const promptText = "[바람직한 모습에 초점을 둔 질문 3가지]\n1. 그 문제가 바람직하게 해결되었을 때 당신은 어떤 모습일까요?\n2. 그 문제를 해결하기 위해 당신이 갖고 있는 자원은 무엇일까요?\n3. 그 문제를 해결하기 위해 어떤 도움이 필요하나요?";
+          return `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">3. 피드백 - 질문하기</span>
+                <h2 class="s-title-lg mt-2">질문의 방향 전환하기</h2>
+              </div>
+              <button onclick="copyText(${JSON.stringify(promptText)})" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 바람직한 질문 템플릿 복사</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="theme-subcard rounded-2xl p-6 opacity-80">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300">원인 탐색 질문 (과거·추궁)</span>
+                <ol class="s-body-lg space-y-3 mt-4 font-medium">
+                  <li>1. 무엇이 잘못 되었나요?</li>
+                  <li>2. 왜 이렇게 되었나요?</li>
+                  <li>3. 누구 때문에 그랬나요?</li>
+                </ol>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-3 py-1 rounded-full text-xs">바람직한 모습에 초점을 둔 질문 (미래·해결)</span>
+                <ol class="s-body-lg space-y-3 mt-4 font-bold">
+                  <li>1. 그 문제가 바람직하게 해결되었을 때 당신은 어떤 모습일까요?</li>
+                  <li>2. 그 문제를 해결하기 위해 당신이 갖고 있는 자원은 무엇일까요?</li>
+                  <li>3. 그 문제를 해결하기 위해 어떤 도움이 필요하나요?</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `;}
+      },
+      {
+        module: 5,
+        title: "3. 질문하기 실습 재도전",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11 text-center">
+            <span class="accent-badge px-3.5 py-1 rounded-full s-small font-bold">RE-PRACTICE</span>
+            <h2 class="s-title-lg mt-3 mb-6">바람직한 모습에 초점을 두고 다시 질문해 보기</h2>
+            <div class="max-w-2xl mx-auto theme-subcard rounded-3xl p-7 mb-6 border-2" style="border-color: var(--accent);">
+              <p class="s-title-lg mb-2">“시험을 못 봤어요”</p>
+              <p class="s-body" style="color: var(--text-secondary);">(동료가 애인이 생겨서 연애 하느라고 공부를 안 한 것을 알고 있는 상태다)</p>
+            </div>
+            <button onclick="nextSlide()" class="accent-btn px-6 py-3 rounded-xl s-body">모범 질문 예시 확인하기 →</button>
+          </div>
+        `
+      },
+      {
+        module: 5,
+        title: "3. 질문하기 실습 모범 비교 (“시험을 못 봤어”)",
+        render: () => {
+          const goodQ = "[시험을 못 본 동료에게 건네는 바람직한 질문]\n1. 만일 다음 시험에서 좋은 성적을 받았다면 당신의 마음은 어떨 것 같아요?\n2. 다음 시험에서 좋은 성적을 받기 위해 당신이 갖고 있는 자원은 무엇인가요?\n3. 다음 시험에서 좋은 성적을 받기 위해 제가 도울 수 있는 것이 있을까요?";
+          return `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">3. 질문하기 실습 적용</span>
+                <h2 class="s-title-lg mt-2">“시험을 못 봤어” 상황의 질문 비교</h2>
+              </div>
+              <button onclick="copyText(${JSON.stringify(goodQ)})" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 바람직한 질문 3가지 복사</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="theme-subcard rounded-2xl p-6 opacity-80">
+                <h3 class="s-title-md mb-4 text-red-300">원인 탐색 질문</h3>
+                <ol class="s-body space-y-3">
+                  <li>1. 무엇이 문제점이죠?</li>
+                  <li>2. 왜 시험을 못 본 것 같죠?</li>
+                  <li>3. 누구 때문에 못 본 것 같죠?</li>
+                </ol>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6 border-2" style="border-color: var(--accent);">
+                <h3 class="s-title-md mb-4" style="color: var(--accent);">바람직한 모습에 초점을 둔 질문</h3>
+                <ol class="s-body space-y-3 font-bold">
+                  <li>1. 만일 다음 시험에서 좋은 성적을 받았다면 당신의 마음은 어떨 것 같아요?</li>
+                  <li>2. 다음 시험에서 좋은 성적을 받기 위해 당신이 갖고 있는 자원은 무엇인가요?</li>
+                  <li>3. 다음 시험에서 좋은 성적을 받기 위해 제가 도울 수 있는 것이 있을까요?</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        `;}
+      },
+      {
+        module: 5,
+        title: "마음을 여는 의사소통 중간 요약",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-12">
+            <div class="text-center mb-8">
+              <span class="accent-badge px-3.5 py-1 rounded-full s-small font-bold">SUMMARY</span>
+              <h2 class="s-title-lg mt-2">마음을 여는 의사소통 핵심 정리</h2>
+            </div>
+
+            <div class="space-y-4 max-w-3xl mx-auto">
+              ${[
+                { n: 1, text: "감정과 의미를 읽으며 경청하기" },
+                { n: 2, text: "공감 먼저, 인교감으로 말하기" },
+                { n: 3, text: "바람직한 모습에 초점을 두고 질문" }
+              ].map(item => `
+                <div class="theme-subcard rounded-2xl p-6 flex items-center gap-5 border-l-4" style="border-left-color: var(--accent);">
+                  <span class="w-12 h-12 rounded-2xl accent-btn flex items-center justify-center s-title-md shrink-0">${item.n}</span>
+                  <span class="s-title-md">${item.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `
+      },
+
+      // ---------------- MODULE 6: CORE & FUTURE SELF (27-41) ----------------
+      {
+        module: 6,
+        title: "의사소통의 핵심 3원칙",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">ESSENCE OF COMMUNICATION</span>
+            <h2 class="s-title-lg mt-2 mb-6">의사소통의 핵심</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+              ${[
+                { n: 1, title: "상대의 초대를 기다려라!", sub: "조언보다 경청이 먼저다" },
+                { n: 2, title: "상대가 듣고 싶은 말을 해라", sub: "내가 하고 싶은 말이 아니라 상대가 필요한 말" },
+                { n: 3, title: "Spell = 주문", sub: "바깥 세상은 더 큰 나의 몸이다 (내가 하는 모든 말은 나 자신에게로 온다)" }
+              ].map(c => `
+                <div class="theme-subcard rounded-2xl p-5">
+                  <span class="accent-btn w-8 h-8 rounded-lg inline-flex items-center justify-center text-sm mb-3">${c.n}</span>
+                  <h3 class="s-title-md mb-2" style="color: var(--accent);">${c.title}</h3>
+                  <p class="s-small" style="color: var(--text-secondary);">${c.sub}</p>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-6 text-center border-2" style="border-color: var(--accent);">
+              <p class="s-body-lg font-bold">
+                “타인은 당신이 했던 모든 말과 행동을 기억하지 못한다.<br/>
+                <span style="color: var(--accent);">당신과 함께 했던 순간의 감정만 기억할 뿐이다!</span>”
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "Future Self – Benjamin, Jr. Hardy",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">FUTURE SELF MINDSET</span>
+            <h2 class="s-title-lg mt-2 mb-6">Future Self – <span style="color: var(--accent);">Benjamin, Jr. Hardy</span></h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${[
+                { n: 1, text: "미래가 원인이 되어 현재의 내가 그 결과로서 바뀐다." },
+                { n: 2, text: "내가 원하는 바가 이미 나의 것이다." },
+                { n: 3, text: "그것에 감사함을 느낄 때 무의식은 이미 현실에서 일어났다고 믿기 시작한다." },
+                { n: 4, text: "원하는 것을 얻으려면 지금 미리 감사함을 나타내라!" }
+              ].map(item => `
+                <div class="theme-subcard rounded-2xl p-6 flex items-start gap-4 ${item.n === 4 ? 'border-2' : ''}" style="${item.n === 4 ? 'border-color: var(--accent);' : ''}">
+                  <span class="accent-btn w-9 h-9 rounded-xl flex items-center justify-center s-body font-bold shrink-0">${item.n}</span>
+                  <p class="s-body-lg font-semibold">${item.text}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "1년 이상 칭찬, 감사, 소원쓰기 실천 기록",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">REAL CASE STUDY 01</span>
+            <h2 class="s-title-lg mt-2 mb-6">1년 이상 칭찬, 감사, 소원쓰기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="theme-subcard rounded-2xl p-6 border-l-4" style="border-left-color: var(--accent);">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small">2022. 4. 16 (토) 다이어리</span>
+                  <span class="s-small font-bold" style="color: var(--accent);">I have ~</span>
+                </div>
+                <div class="space-y-3 s-body">
+                  <p>1. 스터디 카페 낼 돈이 있음에 감사</p>
+                  <p>2. 출석수업 강의료 265,000원 받다.</p>
+                </div>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6">
+                <h3 class="s-title-md mb-3" style="color: var(--accent);">매일 3번씩 반복 기록한 3가지 소원</h3>
+                <ul class="s-body space-y-2.5 font-semibold">
+                  <li>✅ “60kg이 된다” (3회 반복 기록)</li>
+                  <li>✅ “월 1,000만 원 벌고 500만 원 저축”</li>
+                  <li>✅ “DCH 채널 운영담”</li>
+                </ul>
+                <p class="s-small mt-4 opacity-80">※ 이미 이루어진 것처럼 현재형·완료형으로 매일 손으로 기록</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "1년 이상 칭찬, 감사, 소원쓰기 실제 변화 결과",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">REAL TRANSFORMATION</span>
+            <h2 class="s-title-lg mt-2 mb-6">소원쓰기 실천 후 실제 신체 변화 데이터</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Before -->
+              <div class="theme-subcard rounded-2xl p-6 opacity-85">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300">BEFORE (특별한 주의 필요)</span>
+                  <span class="s-title-md font-mono">점수 42 / 100</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 s-body">
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">체중</span><strong class="s-title-md text-red-300">76.8 kg</strong></div>
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">체지방률</span><strong class="s-title-md text-red-300">34.1 %</strong></div>
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">내장지방 지수</span><strong>11</strong></div>
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">바디 타입</span><strong>과체중</strong></div>
+                </div>
+              </div>
+
+              <!-- After -->
+              <div class="theme-subcard rounded-2xl p-6 border-2" style="border-color: var(--accent);">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="accent-btn px-3 py-1 rounded-full text-xs">AFTER (표준 및 안전 달성!)</span>
+                  <span class="s-title-md font-mono" style="color: var(--accent);">점수 99 / 100</span>
+                </div>
+                <div class="grid grid-cols-2 gap-3 s-body">
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">체중 (-17.6kg)</span><strong class="s-title-md" style="color: var(--accent);">59.2 kg</strong></div>
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">체지방률</span><strong class="s-title-md" style="color: var(--accent);">25.8 %</strong></div>
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">내장지방 지수</span><strong style="color: var(--accent);">6</strong></div>
+                  <div class="p-3 rounded-xl bg-black/15"><span class="s-small block opacity-75">바디 타입</span><strong style="color: var(--accent);">보통 (건강)</strong></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "2024년 칭찬, 감사, 소원쓰기 참여자 후기 (1)",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PARTICIPANT REVIEWS 01</span>
+            <h2 class="s-title-lg mt-2 mb-6">2024년 칭찬, 감사, 소원쓰기 참여자 후기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <div class="theme-subcard rounded-2xl p-6 space-y-3 s-body">
+                <span class="accent-btn px-3 py-1 rounded-lg s-small">참여자 A님 중간 점검</span>
+                <p><strong>1. 실천하고 있거나 이루어진 것:</strong><br/>⇒ “월 2회 임장한다. 소원쓰기 하고 나서 실천했고 같은 뜻을 가진 사람과 동행할 수 있어 신기하다는 생각이 드네요.”</p>
+                <p><strong>2. 보완할 부분:</strong><br/>⇒ “이루어진 소원은 다른 소원으로 수정해야겠다.”</p>
+                <p style="color: var(--accent);"><strong>3. 소감:</strong> “이런 체험을 해볼 수 있어 감사합니다 🙏”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6 flex flex-col justify-between s-body">
+                <div class="space-y-4">
+                  <span class="accent-btn px-3 py-1 rounded-lg s-small">자격증 취득 인증 릴레이</span>
+                  <div class="p-4 rounded-xl bg-black/15">
+                    <p class="font-semibold">“전 계속해서 쓰던 한국상담학회 2급 자격증을 땄어요 감사합니다”</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-black/15">
+                    <p class="font-semibold">“축하드려요! 저도 중식조리기능사 취득했어요 ^^”</p>
+                  </div>
+                </div>
+                <p class="s-small mt-4 font-bold" style="color: var(--accent);">“두 분 다 축하드립니다! 대단하셔요♡”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "2024년 칭찬, 감사, 소원쓰기 참여자 후기 (2)",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PARTICIPANT REVIEWS 02</span>
+            <h2 class="s-title-lg mt-2 mb-2">&lt;3가지 소원 100일의 기적&gt; 100일 프로젝트 후기</h2>
+            <p class="s-small mb-6" style="color: var(--text-secondary);">9월 24일부터 100일 동안(2025년 1월 1일까지) 함께 기록한 변화</p>
+
+            <div class="max-w-3xl mx-auto theme-subcard rounded-2xl p-6 sm:p-8 space-y-4 s-body border-l-4" style="border-left-color: var(--accent);">
+              <div>
+                <p class="font-bold" style="color: var(--accent);">1. 소원쓰기 내용 중 실천하고 있거나 이루어진 것은?</p>
+                <p class="mt-1">⇒ “생애 처음으로 PT 등록해서 개인 PT 9회 받았고, 근력 운동으로 건강해지는 중이라 감사하고 행복해요.”</p>
+              </div>
+              <div>
+                <p class="font-bold" style="color: var(--accent);">2. 더 효과적으로 소원을 이루기 위해 수정하거나 보완할 부분은?</p>
+                <p class="mt-1">⇒ “목표 설정을 실현 가능한 것으로 수정했어요.”</p>
+              </div>
+              <div>
+                <p class="font-bold" style="color: var(--accent);">3. 소감, 자유롭게 의견 등</p>
+                <p class="mt-1">⇒ “함께 해주시는 여러분들께 감사합니다♡”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "[활동하기] 오늘 나의 칭찬과 타인 감사 적기",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">[활동하기]</span>
+                <h2 class="s-title-lg mt-2">오늘 나의 칭찬과 감사 기록하기</h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['praise-me','thank-other'], '오늘의 칭찬과 감사')" class="accent-btn px-5 py-2.5 rounded-xl s-small">📋 작성 내용 복사</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="theme-subcard rounded-2xl p-6">
+                <label class="s-title-md block mb-3" style="color: var(--accent);">1. 오늘 나의 칭찬 하나 적기</label>
+                <textarea id="praise-me" rows="4" placeholder="예: 바쁜 일정 속에서도 강의에 집중하고 성장하려는 나를 칭찬합니다." class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);"></textarea>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-6">
+                <label class="s-title-md block mb-3" style="color: var(--accent);">2. 오늘 타인에게 감사한 일 적기</label>
+                <textarea id="thank-other" rows="4" placeholder="예: 따뜻한 미소로 인사해 준 동료와 자리를 마련해 주신 분들께 감사합니다." class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);"></textarea>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "[활동하기] 오늘 이룰 나의 목표 & 업무의 선순환",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">[활동하기]</span>
+                <h2 class="s-title-lg mt-2">오늘 이룰 나의 목표 하나를 적어주세요.</h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['today-goal-1'], '오늘의 목표')" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 목표 복사</button>
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-5 mb-7">
+              <input id="today-goal-1" type="text" placeholder="오늘 꼭 달성하고 싶은 목표 1가지를 자유롭게 적어보세요." class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);" />
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-6 text-center">
+              <p class="s-small font-bold mb-3" style="color: var(--accent);">업무의 악순환과 선순환</p>
+              <div class="flex items-center justify-center gap-6 sm:gap-12">
+                <div class="px-6 py-4 rounded-2xl bg-red-500/15 border border-red-400/30">
+                  <span class="s-small block opacity-75">악순환</span>
+                  <strong class="s-title-lg text-red-300">억지로</strong>
+                </div>
+                <span class="s-title-lg">⇄</span>
+                <div class="px-6 py-4 rounded-2xl border-2" style="border-color: var(--accent); background: var(--accent-soft);">
+                  <span class="s-small block opacity-75">선순환</span>
+                  <strong class="s-title-lg" style="color: var(--accent);">스스로</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "Planning 1: 시간 단위 계획 vs 과제 중심 계획",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PLANNING PRINCIPLE 01</span>
+            <h2 class="s-title-lg mt-2 mb-7">Planning – <span style="color: var(--accent);">과제 중심 계획</span>으로 전환하기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="theme-subcard rounded-2xl p-7 opacity-80">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">시간 단위 계획</span>
+                <p class="s-title-md mt-4">“하루에 한 시간씩 일하기”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-7 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-3 py-1 rounded-full text-xs">과제 중심 계획 (추천)</span>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“하루에 마케팅 기안 5개씩 처리하기”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "Planning 2: 은밀한 계획 vs 공개적인 계획",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PLANNING PRINCIPLE 02</span>
+            <h2 class="s-title-lg mt-2 mb-7">Planning – <span style="color: var(--accent);">공개적인 계획</span>으로 전환하기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="theme-subcard rounded-2xl p-7 opacity-80">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">은밀한 계획</span>
+                <p class="s-title-md mt-4">“자신의 목표를 자신만 알고 있다.”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-7 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-3 py-1 rounded-full text-xs">공개적인 계획 (추천)</span>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“자신의 목표를 가까운(목표가 같은) 사람들이 알고 있음”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "Planning 3: 부정적 용어 vs 긍정적인 용어 사용",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PLANNING PRINCIPLE 03</span>
+            <h2 class="s-title-lg mt-2 mb-7">Planning – <span style="color: var(--accent);">긍정적인 용어</span> 사용하기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="theme-subcard rounded-2xl p-7 opacity-80">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">부정적 용어 사용</span>
+                <p class="s-title-md mt-4">“꼴등을 면하겠다.”<br/>“빚 청산”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-7 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-3 py-1 rounded-full text-xs">긍정적인 용어 사용 (추천)</span>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“우리 평균 이상이 되겠다.”<br/>“100만원 모으기”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "Planning 4: 비구체적 계획 vs 구체적 계획",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PLANNING PRINCIPLE 04</span>
+            <h2 class="s-title-lg mt-2 mb-7">Planning – <span style="color: var(--accent);">구체적 계획</span> 세우기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="theme-subcard rounded-2xl p-7 opacity-80">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">비구체적 계획</span>
+                <p class="s-title-md mt-4">“나는 착한 사람이 되겠다.”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-7 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-3 py-1 rounded-full text-xs">구체적 계획 (추천)</span>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“다른 사람에게 도움되는 일을 적어도 하루 한 가지씩 하겠다.”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "Planning 5: 측정 불가능 vs 측정할 수 있는 계획",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PLANNING PRINCIPLE 05</span>
+            <h2 class="s-title-lg mt-2 mb-7">Planning – <span style="color: var(--accent);">측정할 수 있는 계획</span> 세우기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="theme-subcard rounded-2xl p-7 opacity-80">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">측정할 수 없는 계획</span>
+                <p class="s-title-md mt-4">“운동을 열심히 하겠다.”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-7 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-3 py-1 rounded-full text-xs">측정할 수 있는 계획 (추천)</span>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“줄넘기 100회, 윗몸 일으키기 30번씩 하겠다.”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "Planning 6: 기한 미설정 vs 기한이 설정된 계획",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">PLANNING PRINCIPLE 06</span>
+            <h2 class="s-title-lg mt-2 mb-7">Planning – <span style="color: var(--accent);">기한이 설정된 계획</span> 세우기</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+              <div class="theme-subcard rounded-2xl p-7 opacity-80">
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/10">기한 설정이 안 된 계획</span>
+                <p class="s-title-md mt-4">“언젠가 세계 일주 여행을 가겠다.”</p>
+              </div>
+
+              <div class="theme-subcard rounded-2xl p-7 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-3 py-1 rounded-full text-xs">기한이 설정된 계획 (추천)</span>
+                <p class="s-title-md mt-4" style="color: var(--accent);">“2026년 12월 세계 일주 배낭 여행을 가겠다.”</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 6,
+        title: "목표 설정 실습 – 목표 수정하기",
+        render: () => `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-4">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">GOAL REFINEMENT</span>
+                <h2 class="s-title-lg mt-2">목표 설정 실습 – <span style="color: var(--accent);">목표 수정하기</span></h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['refined-goal'], '수정된 나의 실행 목표')" class="accent-btn px-5 py-2.5 rounded-xl s-small">📋 수정된 목표 복사</button>
+            </div>
+            <p class="s-body mb-5" style="color: var(--text-secondary);">오늘 이룰 나의 목표 1개 적은 것을 아래 7가지 조건에 맞춰 수정해 보세요.</p>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              ${["실현 가능성", "과제 중심적 계획", "현재형 공개적 계획", "긍정적 용어 사용", "구체적인 계획", "측정 가능한 계획", "기한 설정"].map(tag => `
+                <span class="accent-badge px-3 py-1.5 rounded-xl s-small font-bold">✔ ${tag}</span>
+              `).join('')}
+            </div>
+
+            <div class="theme-subcard rounded-2xl p-5">
+              <label class="s-small font-bold block mb-2" style="color: var(--accent);">7가지 원칙을 반영해 업그레이드한 나의 목표</label>
+              <textarea id="refined-goal" rows="3" placeholder="예: 나는 오늘 오후 6시까지 핵심 보고서 2건을 완성해 팀원들에게 공유한다." class="w-full px-4 py-3 rounded-xl bg-black/15 border focus:outline-none s-body" style="border-color: var(--border-color); color: var(--text-primary);"></textarea>
+            </div>
+          </div>
+        `
+      },
+
+      // ---------------- MODULE 7: DAILY PRACTICE & CLOSING (42-44) ----------------
+      {
+        module: 7,
+        title: "매일 실천 노트 예시",
+        render: () => {
+          const sampleNote = "[매일 실천 노트 예시]\n1. 오늘 꼭 달성하고 싶은 목표를 과거형으로 적기: 나는 오늘 공원 5바퀴를 뛰었다.\n2. 그 목표를 달성하기 위해 내가 가지고 있는 자원 적기: 건강하고 싶은 나의 의지, 뛰는 동안 애 봐줄 가족\n3. 그 목표를 달성한 나를 상상하며 긍정적 느낌 적기: 기쁘다, 감사하다, 행복하다, 뿌듯하다, 자랑스럽다.\n4. 오늘 하루의 제목을 붙이기: 달리기 하면서 심신이 건강해지는 나.";
+          return `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-6">
+              <div>
+                <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">DAILY ACTION NOTE</span>
+                <h2 class="s-title-lg mt-2">매일 실천 노트 (예시)</h2>
+              </div>
+              <button onclick="copyText(${JSON.stringify(sampleNote)})" class="accent-btn px-4 py-2.5 rounded-xl s-small">📋 예시 양식 복사</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="theme-subcard rounded-2xl p-5">
+                <span class="accent-btn px-2.5 py-0.5 rounded-lg text-xs">1. 오늘 꼭 달성하고 싶은 목표를 과거형으로 적기</span>
+                <p class="s-body-lg font-bold mt-2.5">“나는 오늘 공원 5바퀴를 뛰었다.”</p>
+              </div>
+              <div class="theme-subcard rounded-2xl p-5">
+                <span class="accent-btn px-2.5 py-0.5 rounded-lg text-xs">2. 그 목표를 달성하기 위해 내가 가지고 있는 자원 적기</span>
+                <p class="s-body-lg font-bold mt-2.5">“건강하고 싶은 나의 의지, 뛰는 동안 애 봐줄 가족”</p>
+              </div>
+              <div class="theme-subcard rounded-2xl p-5">
+                <span class="accent-btn px-2.5 py-0.5 rounded-lg text-xs">3. 달성한 나를 상상하며 긍정적 느낌 적기</span>
+                <p class="s-body-lg font-bold mt-2.5">“기쁘다, 감사하다, 행복하다, 뿌듯하다, 자랑스럽다.”</p>
+              </div>
+              <div class="theme-subcard rounded-2xl p-5 border-2" style="border-color: var(--accent);">
+                <span class="accent-btn px-2.5 py-0.5 rounded-lg text-xs">4. 오늘 하루의 제목을 붙이기</span>
+                <p class="s-body-lg font-bold mt-2.5" style="color: var(--accent);">“달리기 하면서 심신이 건강해지는 나.”</p>
+              </div>
+            </div>
+          </div>
+        `;}
+      },
+      {
+        module: 7,
+        title: "매일 실천 노트 작성 실습",
+        render: () => `
+          <div class="chalkboard-surface rounded-3xl p-6 sm:p-10">
+            <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+              <div>
+                <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-400 text-slate-900">CHALKBOARD WORKSHEET</span>
+                <h2 class="s-title-lg mt-2 text-white">매일 실천 노트 작성 실습</h2>
+              </div>
+              <button onclick="copyPromptFromInputs(['dn-1','dn-2','dn-3','dn-4'], '나의 매일 실천 노트')" class="px-5 py-2.5 rounded-xl s-small font-bold bg-amber-400 text-slate-900 hover:bg-amber-300 transition">📋 실천 노트 복사</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-black/25 rounded-2xl p-4 border border-white/15">
+                <label class="s-small font-bold text-amber-300 block mb-1.5">1. 오늘 꼭 달성하고 싶은 목표를 과거형으로 적기</label>
+                <input id="dn-1" type="text" placeholder="예: 나는 오늘 ~를 해냈다." class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none s-body" />
+              </div>
+              <div class="bg-black/25 rounded-2xl p-4 border border-white/15">
+                <label class="s-small font-bold text-amber-300 block mb-1.5">2. 그 목표를 달성하기 위해 내가 가지고 있는 자원 적기</label>
+                <input id="dn-2" type="text" placeholder="예: 나의 의지, 동료의 응원, 집중할 시간" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none s-body" />
+              </div>
+              <div class="bg-black/25 rounded-2xl p-4 border border-white/15">
+                <label class="s-small font-bold text-amber-300 block mb-1.5">3. 그 목표를 달성한 나를 상상하며 긍정적 느낌 적기</label>
+                <input id="dn-3" type="text" placeholder="예: 감사하다, 뿌듯하다, 행복하다" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none s-body" />
+              </div>
+              <div class="bg-black/25 rounded-2xl p-4 border border-white/15">
+                <label class="s-small font-bold text-amber-300 block mb-1.5">4. 오늘 하루의 제목을 붙이기</label>
+                <input id="dn-4" type="text" placeholder="예: 단단한 마음으로 성장하는 나" class="w-full px-3.5 py-2.5 rounded-xl bg-white/10 text-white placeholder-white/50 border border-white/20 focus:outline-none s-body" />
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        module: 7,
+        title: "클로징: 정확한 공감으로 소통하기 & 강사 안내",
+        render: () => {
+          const contactInfo = "최영임 박사 (㈜ 인컬리지 영성심리연구소 소장 / 국제사이버대 상담심리학과 특임교수)\n• 블로그: http://blog.naver.com/bulgogi7\n• 유튜브: http://www.youtube.com/channel/UCI5RDfk8Thy80K-hAM9WA6Q\n• 카페: http://cafe.daum.net/openstudy1\n• 이메일: rigolove@hanmail.net\n• 카카오톡 ID: rigolove / 연락처: 010-7306-0503";
+          return `
+          <div class="theme-card rounded-3xl p-7 sm:p-11">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+              <!-- Left: Core Closing Message -->
+              <div class="lg:col-span-7 flex flex-col justify-between space-y-5">
+                <div>
+                  <span class="accent-badge px-3 py-1 rounded-full s-small font-bold">CLOSING MESSAGE</span>
+                  <h2 class="s-title-lg mt-2 mb-4">정확한 공감으로 소통하기</h2>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
+                    <div class="theme-subcard rounded-2xl p-4 text-center">
+                      <span class="accent-btn w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs mb-1.5">1</span>
+                      <p class="s-small font-bold">자신과의 깊은 공감과 연결</p>
+                    </div>
+                    <div class="theme-subcard rounded-2xl p-4 text-center">
+                      <span class="accent-btn w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs mb-1.5">2</span>
+                      <p class="s-small font-bold">상대방과의 깊은 공감(정확함)과 연결</p>
+                    </div>
+                    <div class="theme-subcard rounded-2xl p-4 text-center">
+                      <span class="accent-btn w-7 h-7 rounded-lg inline-flex items-center justify-center text-xs mb-1.5">3</span>
+                      <p class="s-small font-bold">연민의 마음으로 대화하기</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="theme-subcard rounded-2xl p-5 border-l-4" style="border-left-color: var(--accent);">
+                  <p class="s-body-lg font-bold mb-1">“사람이 지닌 고유한 향기는 사람의 말에서 뿜어져 나온다.”</p>
+                  <p class="s-small" style="color: var(--text-muted);">— 이기주 저 &lt;말의 품격&gt;</p>
+                </div>
+
+                <div class="text-center sm:text-left">
+                  <p class="s-title-md" style="color: var(--accent);">향기로운 말을 뿜어낼 우리를 응원합니다! 감사합니다.</p>
+                </div>
+              </div>
+
+              <!-- Right: Instructor Contact Card -->
+              <div class="lg:col-span-5 theme-subcard rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <h3 class="s-title-md" style="color: var(--accent);">강사 최영임 박사</h3>
+                    <button onclick="copyText(${JSON.stringify(contactInfo)})" class="accent-btn px-3.5 py-1.5 rounded-xl text-xs">📋 연락처 복사</button>
+                  </div>
+                  <ul class="s-small space-y-2.5 break-all" style="color: var(--text-secondary);">
+                    <li><strong>블로그:</strong> http://blog.naver.com/bulgogi7</li>
+                    <li><strong>유튜브:</strong> youtube.com/channel/UCI5RDfk8Thy80K-hAM9WA6Q</li>
+                    <li><strong>다음카페:</strong> http://cafe.daum.net/openstudy1</li>
+                    <li><strong>이메일:</strong> rigolove@hanmail.net</li>
+                    <li><strong>카카오톡 ID:</strong> rigolove</li>
+                    <li><strong>연락처:</strong> 010-7306-0503</li>
+                  </ul>
+                </div>
+
+                <div class="mt-5 pt-4 border-t text-xs space-y-1 opacity-80" style="border-color: var(--border-color);">
+                  <p>• “왜 그런지 말해줄 수 있어?” – 원인탐색 질문</p>
+                  <p style="color: var(--accent);">• “내가 뭐라고 말해주면 좋겠어?” – 바람직한 모습에 초점을 둔 질문</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;}
+      }
+    ];
+
+    // =========================================================================
+    // 2. APPLICATION STATE & CONTROLS
+    // =========================================================================
+    let currentSlideIndex = 0;
+    let fontScale = 1.0;
+    let isDockPinned = false;
+    let toastTimer = null;
+
+    function initApp() {
+      // Populate Slide Dropdown
+      const selectEl = document.getElementById('slide-select');
+      slides.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${idx + 1}. ${s.title}`;
+        selectEl.appendChild(opt);
+      });
+
+      // Populate Module Pills in Bottom Dock
+      const pillsContainer = document.getElementById('module-pills-container');
+      modules.forEach((m) => {
+        const btn = document.createElement('button');
+        btn.id = `mod-pill-${m.id}`;
+        btn.onclick = () => goToSlide(m.startSlide);
+        btn.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold text-left truncate transition theme-subcard hover:opacity-90';
+        btn.textContent = `M${m.id}. ${m.title}`;
+        btn.title = `모듈 ${m.id}: ${m.title}`;
+        pillsContainer.appendChild(btn);
+      });
+
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const slide = slides[currentSlideIndex];
+      const mod = modules.find(m => m.id === slide.module);
+
+      // Render Slide HTML with entrance animation
+      const contentEl = document.getElementById('slide-content');
+      contentEl.classList.remove('slide-animate');
+      void contentEl.offsetWidth; // trigger reflow
+      contentEl.innerHTML = slide.render();
+      contentEl.classList.add('slide-animate');
+
+      // Reset scroll inside slide
+      document.getElementById('slide-scroll-area').scrollTop = 0;
+
+      // Update Header Info
+      document.getElementById('header-module-pill').textContent = `모듈 ${mod.id} / ${modules.length}`;
+      document.getElementById('header-module-title').textContent = mod.title;
+      document.getElementById('header-slide-counter').textContent = `${currentSlideIndex + 1} / ${slides.length}`;
+
+      // Update Bottom Dock Info
+      document.getElementById('dock-module-badge').textContent = `현재 모듈 ${mod.id} / ${modules.length}`;
+      document.getElementById('dock-module-name').textContent = mod.title;
+      document.getElementById('slide-select').value = currentSlideIndex;
+
+      // Highlight Active Module Pill
+      modules.forEach(m => {
+        const pill = document.getElementById(`mod-pill-${m.id}`);
+        if (m.id === mod.id) {
+          pill.className = 'px-2.5 py-1.5 rounded-xl text-xs font-bold text-left truncate transition accent-btn shadow-sm';
+        } else {
+          pill.className = 'px-2.5 py-1.5 rounded-xl text-xs font-semibold text-left truncate transition theme-subcard hover:opacity-90';
+        }
+      });
+    }
+
+    function nextSlide() {
+      if (currentSlideIndex < slides.length - 1) {
+        currentSlideIndex++;
+        renderSlide();
+      } else {
+        showToast('마지막 슬라이드입니다.');
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        renderSlide();
+      } else {
+        showToast('첫 번째 슬라이드입니다.');
+      }
+    }
+
+    function goToSlide(index) {
+      if (index >= 0 && index < slides.length) {
+        currentSlideIndex = index;
+        renderSlide();
+      }
+    }
+
+    // =========================================================================
+    // 3. FONT SCALING (UP/DOWN KEYS & TOP-RIGHT BUTTONS)
+    // =========================================================================
+    function changeFontScale(delta) {
+      fontScale = Math.min(1.7, Math.max(0.7, Math.round((fontScale + delta) * 10) / 10));
+      applyFontScale();
+    }
+
+    function resetFontScale() {
+      fontScale = 1.0;
+      applyFontScale();
+      showToast('글자 크기가 기본(100%)으로 초기화되었습니다.');
+    }
+
+    function applyFontScale() {
+      document.documentElement.style.setProperty('--font-scale', fontScale);
+      document.getElementById('font-scale-display').textContent = `${Math.round(fontScale * 100)}%`;
+    }
+
+    // =========================================================================
+    // 4. THEME / COLOR TONE SWITCHER
+    // =========================================================================
+    const themeNames = {
+      navy: '딥 네이비 & 골드',
+      terracotta: '웜 베이지 & 테라코타',
+      forest: '포레스트 세이지 그린',
+      light: '모던 라이트 화이트',
+      royal: '로열 인디고 퍼플'
+    };
+
+    function setTheme(themeKey) {
+      document.body.setAttribute('data-theme', themeKey);
+      document.querySelectorAll('[data-theme-btn]').forEach(btn => {
+        if (btn.getAttribute('data-theme-btn') === themeKey) {
+          btn.style.transform = 'scale(1.22)';
+          btn.style.boxShadow = '0 0 0 2px var(--accent)';
+        } else {
+          btn.style.transform = 'scale(1)';
+          btn.style.boxShadow = 'none';
+        }
+      });
+      showToast(`테마 변경: ${themeNames[themeKey]}`);
+    }
+
+    // =========================================================================
+    // 5. BOTTOM DOCK PINNING & CLIPBOARD COPY
+    // =========================================================================
+    function togglePinDock() {
+      isDockPinned = !isDockPinned;
+      const dock = document.getElementById('bottom-dock');
+      const text = document.getElementById('pin-dock-text');
+      if (isDockPinned) {
+        dock.classList.add('visible');
+        text.textContent = '고정됨';
+      } else {
+        dock.classList.remove('visible');
+        text.textContent = '고정';
+      }
+    }
+
+    function copyText(text) {
+      const helper = document.getElementById('clipboard-helper');
+      helper.value = text;
+      helper.select();
+      helper.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('프롬프트가 클립보드에 복사되었습니다!');
+      } catch (err) {
+        showToast('복사에 실패했습니다. 직접 선택해 복사해 주세요.');
+      }
+    }
+
+    function copyPromptFromInputs(inputIds, titleLabel) {
+      const lines = [`[${titleLabel}]`];
+      inputIds.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) {
+          const val = el.value.trim() || el.placeholder.replace(/^예:\s*/, '');
+          lines.push(`${idx + 1}. ${val}`);
+        }
+      });
+      copyText(lines.join('\n'));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      toast.style.opacity = '1';
+      toast.style.transform = 'translate(-50%, 0)';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translate(-50%, 8px)';
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 6. KEYBOARD & TOUCH GESTURES
+    // =========================================================================
+    document.addEventListener('keydown', (e) => {
+      // Ignore shortcuts when typing inside input/textarea
+      const tag = document.activeElement.tagName.toLowerCase();
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        e.preventDefault();
+        nextSlide();
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        prevSlide();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        changeFontScale(0.1);
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        changeFontScale(-0.1);
+      }
+    });
+
+    // Mobile Swipe Support
+    let touchStartX = 0;
+    document.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 60) {
+        if (diff < 0) nextSlide();
+        else prevSlide();
+      }
+    }, { passive: true });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initApp();
+      setTheme('navy');
+    });
+  </script>
+</body>
+</html>
